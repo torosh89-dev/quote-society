@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f2eb">
+<title>Who Said It? — The Daily Quote Challenge</title>
+<style>
+:root{--paper:#f5f2eb;--ink:#20231f;--muted:#77796f;--line:#dcd8ce;--green:#466b55;--green-bg:#e5eee6;--red:#9a5148;--red-bg:#f4e8e4;--gold:#b08a4b;--card:#fbfaf6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input{font:inherit}.shell{max-width:760px;margin:auto;padding:26px 24px 64px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;font-family:Arial,sans-serif}.brand{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700}.day{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.hero{text-align:center;padding:55px 10px 25px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}.hero h1{font-size:clamp(38px,8vw,58px);font-weight:400;line-height:1.02;margin:13px 0}.hero p{font:14px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+.quote-card{background:var(--card);border:1px solid var(--line);padding:38px 34px 30px;text-align:center;position:relative;box-shadow:0 8px 28px #28291a0a}.quote-mark{font-size:56px;color:var(--gold);line-height:.7}.quote{font-size:clamp(22px,4.5vw,31px);line-height:1.38;margin:12px auto 18px;max-width:620px}.quote-note{font:10px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.progress{display:flex;justify-content:center;gap:9px;margin:27px 0 22px}.dot{width:29px;height:5px;background:#d9d5cb;border-radius:10px}.dot.used{background:var(--gold)}.dot.won{background:var(--green)}
+.play{max-width:570px;margin:auto}.section-label{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px}.search-wrap{display:flex;gap:9px}.input-wrap{position:relative;flex:1}input{width:100%;padding:15px 16px;border:1px solid #c9c5bb;background:var(--card);outline:none;font:15px Arial,sans-serif;border-radius:2px;color:var(--ink)}input:focus{border-color:var(--green);box-shadow:0 0 0 2px #466b551c}button{border:0;background:var(--ink);color:#fff;padding:0 22px;cursor:pointer;font:11px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;transition:.2s}button:hover{background:var(--green)}button:disabled{opacity:.35;cursor:not-allowed}.suggestions{position:absolute;z-index:5;top:100%;left:0;right:0;background:white;border:1px solid var(--line);border-top:0;max-height:220px;overflow:auto;box-shadow:0 10px 20px #00000012}.suggestion{padding:12px 15px;font:14px Arial,sans-serif;cursor:pointer}.suggestion:hover{background:var(--green-bg)}.helper{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:10px 0 0}
+.guesses{margin-top:27px}.guess-head{display:grid;grid-template-columns:1.25fr 1fr 1.2fr;gap:8px;padding:0 12px 8px;font:10px Arial,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.guess-row{display:grid;grid-template-columns:1.25fr 1fr 1.2fr;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:7px;font:12px Arial,sans-serif;min-height:52px}.guess-name{font-weight:700;font-size:13px}.trait{display:inline-block;padding:5px 7px;margin:2px 3px 2px 0;background:#eeece5;color:#65665e;border-radius:2px;font-size:10px}.trait.match{background:var(--green-bg);color:var(--green)}.trait.miss{background:var(--red-bg);color:var(--red)}.result{display:none;margin:22px 0 0;padding:20px;background:var(--green-bg);border-left:3px solid var(--green)}.result.show{display:block}.result h3{font-size:22px;font-weight:400;margin:0 0 7px}.result p{font:13px/1.6 Arial,sans-serif;margin:0;color:#425347}.result a{color:inherit}.footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;font:11px Arial,sans-serif;color:var(--muted)}.footer button{background:transparent;color:var(--muted);padding:0;text-decoration:underline;letter-spacing:0;text-transform:none;font-size:11px}.footer button:hover{color:var(--green);background:transparent}.toast{min-height:18px;margin-top:8px;color:var(--red);font:12px Arial,sans-serif}
+@media(max-width:520px){.shell{padding:20px 16px 45px}.hero{padding:42px 5px 22px}.quote-card{padding:30px 20px 25px}.search-wrap{flex-direction:column}.search-wrap button{height:48px}.guess-head,.guess-row{grid-template-columns:1.05fr 1fr 1.15fr;gap:5px;padding-left:8px;padding-right:8px}.guess-row{font-size:11px}.guess-name{font-size:12px}.trait{font-size:9px;padding:4px 5px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand">The Quote Society</div><div class="day" id="dateLabel">THE DAILY CHALLENGE</div></header>
+  <section class="hero"><div class="eyebrow">A daily test of historical knowledge</div><h1>Who said it?</h1><p>One quote. One historical figure. Five chances to uncover the voice behind the words.</p></section>
+  <section class="quote-card"><div class="quote-mark">“</div><div class="quote" id="quoteText"></div><div class="quote-note">TODAY'S MYSTERY QUOTE</div></section>
+  <div class="progress" id="progress" aria-label="Five attempts"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <main class="play">
+    <div class="section-label">Who do you think said it?</div>
+    <div class="search-wrap"><div class="input-wrap"><input id="guessInput" type="text" placeholder="Start typing a historical figure…" autocomplete="off" aria-label="Your guess"><div class="suggestions" id="suggestions"></div></div><button id="submitBtn">Guess</button></div>
+    <div class="helper">After each incorrect guess, shared characteristics will be revealed. Green means you've found a match.</div>
+    <div class="toast" id="toast" role="status"></div>
+    <section class="guesses" id="guessSection" hidden><div class="guess-head"><span>Your guess</span><span>Profession</span><span>Other clues</span></div><div id="guessRows"></div></section>
+    <section class="result" id="result"></section>
+  </main>
+  <footer class="footer"><span>NEW QUOTE EVERY DAY · RESETS AT MIDNIGHT</span><button id="howBtn">How to play</button></footer>
+</div>
+<script>
+// Starter quote bank. Add entries here to expand the daily rotation.
+const people = [
+ {name:"Ada Lovelace",gender:"Woman",era:"1800s",profession:"Mathematician",region:"Europe",quote:"That brain of mine is something more than merely mortal; as time will show." ,source:"Letter to Charles Babbage (1843)"},
+ {name:"Albert Einstein",gender:"Man",era:"1900s",profession:"Physicist",region:"Europe",quote:"Imagination is more important than knowledge.",source:"Interview, The Saturday Evening Post (1929)"},
+ {name:"Maya Angelou",gender:"Woman",era:"1900s",profession:"Writer",region:"North America",quote:"Nothing will work unless you do.",source:"Often attributed to Angelou"},
+ {name:"Nelson Mandela",gender:"Man",era:"1900s",profession:"Political leader",region:"Africa",quote:"It always seems impossible until it's done.",source:"Commonly attributed to Mandela"},
+ {name:"Aristotle",gender:"Man",era:"Ancient",profession:"Philosopher",region:"Europe",quote:"We are what we repeatedly do. Excellence, then, is not an act, but a habit.",source:"Paraphrase of the Nicomachean Ethics"},
+ {name:"Cleopatra",gender:"Woman",era:"Ancient",profession:"Ruler",region:"Africa",quote:"All strange and terrible events are welcome, but comforts we despise.",source:"Antony and Cleopatra, William Shakespeare (dramatic portrayal)"},
+ {name:"Winston Churchill",gender:"Man",era:"1900s",profession:"Political leader",region:"Europe",quote:"Success is not final, failure is not fatal: it is the courage to continue that counts.",source:"Widely attributed; original sourcing disputed"},
+ {name:"Confucius",gender:"Man",era:"Ancient",profession:"Philosopher",region:"Asia",quote:"It does not matter how slowly you go as long as you do not stop.",source:"Commonly attributed to Confucius"},
+ {name:"Frida Kahlo",gender:"Woman",era:"1900s",profession:"Artist",region:"North America",quote:"I paint flowers so they will not die.",source:"Commonly attributed to Kahlo"},
+ {name:"Socrates",gender:"Man",era:"Ancient",profession:"Philosopher",region:"Europe",quote:"The unexamined life is not worth living.",source:"Plato, Apology"},
+ {name:"Marie Curie",gender:"Woman",era:"1900s",profession:"Scientist",region:"Europe",quote:"Nothing in life is to be feared, it is only to be understood.",source:"Commonly attributed to Curie"},
+ {name:"Mark Twain",gender:"Man",era:"1800s",profession:"Writer",region:"North America",quote:"The secret of getting ahead is getting started.",source:"Commonly attributed to Twain"},
+ {name:"Sun Tzu",gender:"Man",era:"Ancient",profession:"Military strategist",region:"Asia",quote:"The supreme art of war is to subdue the enemy without fighting.",source:"The Art of War"},
+ {name:"Amelia Earhart",gender:"Woman",era:"1900s",profession:"Explorer",region:"North America",quote:"The most difficult thing is the decision to act, the rest is merely tenacity.",source:"Commonly attributed to Earhart"},
+ {name:"Leonardo da Vinci",gender:"Man",era:"Renaissance",profession:"Artist",region:"Europe",quote:"Learning never exhausts the mind.",source:"Notebooks"},
+ {name:"Katherine Johnson",gender:"Woman",era:"1900s",profession:"Mathematician",region:"North America",quote:"Like what you do, and then you will do your best.",source:"Commonly attributed to Johnson"}
+];
+const today = new Date();
+const dayKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+const start = new Date(today.getFullYear(),0,0);
+const dayNumber = Math.floor((today-start)/86400000);
+const target = people[dayNumber % people.length];
+const maxAttempts=5;
+let guesses=[], finished=false, selected=null;
+const $=id=>document.getElementById(id);
+$("dateLabel").textContent=today.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+$("quoteText").textContent=target.quote;
+const input=$("guessInput"), suggestions=$("suggestions");
+function updateProgress(){[...$("progress").children].forEach((d,i)=>{d.className="dot"+(i<guesses.length?" used":"")});}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function findPerson(name){return people.find(p=>norm(p.name)===norm(name))}
+function showSuggestions(){
+ const q=norm(input.value);suggestions.innerHTML="";selected=null;
+ if(!q||finished)return;
+ people.filter(p=>norm(p.name).includes(q)&&!guesses.some(g=>g.name===p.name)).slice(0,7).forEach(p=>{
+  const d=document.createElement("div");d.className="suggestion";d.textContent=p.name;d.onclick=()=>{input.value=p.name;suggestions.innerHTML="";selected=p.name;};suggestions.appendChild(d);
+ });
+}
+input.addEventListener("input",showSuggestions);
+document.addEventListener("click",e=>{if(!e.target.closest(".input-wrap"))suggestions.innerHTML=""});
+function submitGuess(){
+ if(finished)return;
+ const person=findPerson(input.value.trim());
+ if(!person){$("toast").textContent="Choose a name from the suggestions list.";return}
+ if(guesses.some(g=>g.name===person.name)){$("toast").textContent="You've already guessed that person.";return}
+ $("toast").textContent="";suggestions.innerHTML="";
+ const correct=person.name===target.name;
+ guesses.push(person);$("guessSection").hidden=false;
+ const row=document.createElement("div");row.className="guess-row";
+ const name=document.createElement("div");name.className="guess-name";name.textContent=person.name+(correct?" ✓":"");
+ const prof=document.createElement("div");prof.innerHTML=trait(person.profession,target.profession);
+ const clues=document.createElement("div");clues.innerHTML=[trait(person.gender,target.gender),trait(person.era,target.era),trait(person.region,target.region)].join("");
+ row.append(name,prof,clues);$("guessRows").prepend(row);
+ input.value="";updateProgress();
+ if(correct){finish(true)}else if(guesses.length>=maxAttempts){finish(false)}
+ else $("toast").textContent=`Not quite — ${maxAttempts-guesses.length} ${maxAttempts-guesses.length===1?"attempt":"attempts"} remaining.`;
+}
+function trait(value,answer){const same=value===answer;return `<span class="trait ${same?"match":"miss"}">${same?"✓ ":""}${value}</span>`}
+function finish(won){
+ finished=true;input.disabled=true;$("submitBtn").disabled=true;
+ const r=$("result");r.classList.add("show");
+ r.innerHTML=won?`<h3>Well played. You got it!</h3><p>The quote was attributed to <strong>${target.name}</strong>. ${guesses.length} of 5 attempts used.<br><small>Source note: ${target.source}</small></p>`:`<h3>The answer was ${target.name}.</h3><p>Better luck tomorrow. <small>Source note: ${target.source}</small></p>`;
+ $("toast").textContent="Today's challenge is complete.";
+}
+$("submitBtn").addEventListener("click",submitGuess);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")submitGuess()});
+$("howBtn").onclick=()=>alert("Guess the historical figure behind the quote. Select a name from the suggestions and submit it. After an incorrect guess, each clue compares your guess with the answer: green means the characteristic matches; muted red means it does not. You have five attempts. A new quote is selected each calendar day.");
+</script>
+</body>
+</html>
